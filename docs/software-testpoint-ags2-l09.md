@@ -42,11 +42,11 @@ The `hisi65x_a` loaders worked on this tablet. That matches the Tested devices t
 
 Temporary fastboot reported model AGS2-L09 and build 8.0.0.371(OCEC431). Its lock-state info reported FB UNLOCKED.
 
-I wrote the NVMe properties used by PotatoNV: FBLOCK=1, WVLOCK set to a generated code, and USRKEY set to the SHA256 hash of that code. Each write returned `set nv ok`.
+The NVMe properties used by PotatoNV were written: FBLOCK=1, WVLOCK set to a generated code, and USRKEY set to the SHA256 hash of that code. Each write returned `set nv ok`.
 
-Before rebooting from temporary fastboot, I flashed the stock XLOADER from the same 318 package back to the device. Rebooting with the patched XLOADER still installed only returns to VCOM.
+Before rebooting from temporary fastboot, the stock XLOADER from the same 318 package was flashed back to the device. Rebooting with the patched XLOADER still installed only returns to VCOM.
 
-In stock fastboot I then ran `fastboot oem unlock <code>` and confirmed Yes on the device. That step wiped userdata. After the reset boot, adb reported `sys.boot_completed=1`, `ro.boot.flash.locked=0` and `ro.boot.vbmeta.device_state=unlocked`.
+In stock fastboot, `fastboot oem unlock <code>` was then run and Yes was confirmed on the device. That step wiped userdata. After the reset boot, adb reported `sys.boot_completed=1`, `ro.boot.flash.locked=0` and `ro.boot.vbmeta.device_state=unlocked`.
 
 ## Changes worth making to #170
 
@@ -54,4 +54,4 @@ In stock fastboot I then ran `fastboot oem unlock <code>` and confirmed Yes on t
 - Do not present the PRELOADER rename as universal. It failed on AGS2-L09 EMUI 8.
 - State that the metadata partitions have to be sent before XLOADER, in package order.
 - State that the stock XLOADER has to be restored in temporary fastboot before a normal reboot.
-- Be careful with version wording. This device reported both 317 and 371 strings. I flashed XLOADER from the 318 EEA package, not from a W09 package.
+- Be careful with version wording. This device reported both 317 and 371 strings. The XLOADER flash used the 318 EEA package, not a W09 package.
